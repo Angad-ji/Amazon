@@ -78,8 +78,14 @@ document.querySelectorAll(".js_add_to_cart").forEach((button) => {
       quantity : 1
     });
     }
-
     
-    console.log(cart);
+    let carQuantity = 0;
+
+    cart.forEach((item) => {
+      carQuantity +=item.quantity;
+    });
+
+  document.querySelector(".js_cart_quantity").innerHTML = carQuantity;
+
   });
 });
