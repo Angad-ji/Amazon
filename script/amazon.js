@@ -1,4 +1,5 @@
- import {cart} from '../data/cart.js';
+ import {cart, addToCart} from '../data/cart.js';
+ import {products} from '../data/products.js';
 
 let productsHtml = "";
 
@@ -59,33 +60,30 @@ products.forEach((product) =>{
 //onsole.log(productsHtml);
 document.querySelector(".js_product_grid").innerHTML = productsHtml;
 
-document.querySelectorAll(".js_add_to_cart").forEach((button) => {
-  button.addEventListener('click',()=>{
-    const productId=button.dataset.productId;
-    let matchingItem;
-    cart.forEach((item)=>{
-      if(productId === item.productId)
-      {
-        matchingItem = item;
-      }
-    });
-    if(matchingItem){
-      matchingItem.quantity +=1;
-    }else
-    {
-      cart.push({
-      productId : productId,
-      quantity : 1
-    });
-    }
-    
+
+
+function updateCartQuantity()
+{
     let carQuantity = 0;
 
-    cart.forEach((item) => {
-      carQuantity +=item.quantity;
+    cart.forEach((CartItem) => {
+      carQuantity +=CartItem.quantity;
     });
 
   document.querySelector(".js_cart_quantity").innerHTML = carQuantity;
+}
+
+
+document.querySelectorAll(".js_add_to_cart").forEach((button) => {
+  button.addEventListener('click',()=>{
+    const productId=button.dataset.productId;
+    addToCart(productId); 
+    updateCartQuantity();
+
+
+ 
+    
+  
 
   });
 });
