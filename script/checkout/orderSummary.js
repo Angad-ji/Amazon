@@ -5,7 +5,7 @@ import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import { renderPaymentSummary } from './paymentSummary.js';
 import {deliveryOptions,getDeliveryOption} from '../../data/deliveryOptions.js';
 import {updateCheckoutHeader } from '../checkout.js';
-
+import { updateQuantity } from '../../data/cart.js';
 
 export function renderOrderSummary()
 {
@@ -50,9 +50,13 @@ export function renderOrderSummary()
                     <span>
                       Quantity: <span class="quantity-label">${CartItem.quantity}</span>
                     </span>
-                    <span class="update-quantity-link link-primary">
+                    <span class="update-quantity-link link-primary js-update-link" data-product-id="${matchingProduct.id}">
                       Update
                     </span>
+                    <input type="number" min="1" value="${CartItem.quantity}" 
+                        class="quantity-input js-quantity-input-${matchingProduct.id}" 
+                        style="display:none; width:50px;">
+
                     <span class="delete-quantity-link link-primary js_delete_link" data-product-id="${matchingProduct.id}">
                       Delete
                     </span>
@@ -69,6 +73,8 @@ export function renderOrderSummary()
             </div>
       
       `;
+
+     
       
   });
 
@@ -107,6 +113,44 @@ export function renderOrderSummary()
 
   }
   document.querySelector('.js_order_summary').innerHTML=cartSummartHTML;
+
+  
+document.querySelectorAll('.js-update-link')
+  .forEach((link) => {
+    link.addEventListener('click', () => {
+      const productId = link.dataset.productId;
+
+      const input = document.querySelector(
+        `.js-quantity-input-${productId}`
+      );
+
+      input.style.display = 'inline-block';
+      input.focus();
+    });
+  });
+
+
+
+document.querySelectorAll('[class*="js-quantity-input-"]')
+  .forEach((input) => {
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        const className = [...input.classList]
+          .find(c => c.includes('js-quantity-input-'));
+
+        const productId = className.replace('js-quantity-input-', '');
+        const newQuantity = Number(input.value);
+
+        if (newQuantity > 0) {
+          updateQuantity(productId, newQuantity);
+
+          renderOrderSummary();
+          renderPaymentSummary();
+          updateCheckoutHeader();
+        }
+      }
+    });
+  });
 
   document.querySelectorAll('.js_delete_link')
   .forEach((link) =>{

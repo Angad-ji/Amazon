@@ -3,6 +3,16 @@ export let cart;
 loadFromStroage();
 
 
+export function updateQuantity(productId, newQuantity) {
+  cart.forEach(item => {
+    if (item.productId === productId) {
+      item.quantity = newQuantity;
+    }
+  });
+
+  localStorage.setItem('cart', JSON.stringify(cart));
+}
+
 export function loadFromStroage()
 {
   cart = JSON.parse(localStorage.getItem('cart'));
@@ -28,7 +38,7 @@ function saveToStorage()
 }
 
 
-export function addToCart(productId)
+export function addToCart(productId , quantitys)
 {
      let matchingItem;
     cart.forEach((CartItem)=>{
@@ -38,12 +48,12 @@ export function addToCart(productId)
       }
     });
     if(matchingItem){
-      matchingItem.quantity +=1;
+      matchingItem.quantity +=quantitys;
     }else
     {
       cart.push({
       productId : productId,
-      quantity : 1,
+      quantity : quantitys,
       deliveryOptionID:'1'
     });
     }

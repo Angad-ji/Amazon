@@ -78,13 +78,12 @@ function updateCartQuantity()
 document.querySelectorAll(".js_add_to_cart").forEach((button) => {
   button.addEventListener('click',()=>{
     const productId=button.dataset.productId;
-    addToCart(productId); 
+    const container = button.closest('.product-container');
+    const quqntity = Number(
+      container.querySelector('select').value
+    );
+    addToCart(productId , quqntity); 
     updateCartQuantity();
-
-
- 
-    
-  
 
   });
 });
