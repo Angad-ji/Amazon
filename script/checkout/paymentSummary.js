@@ -6,10 +6,16 @@ export function renderPaymentSummary()
 {
     let productPriceCents = 0;
     let ShippingPriceCents=0;
+
+    let totalItems = 0;
+      cart.forEach(item => {
+       totalItems += item.quantity;
+      });
+
     cart.forEach((CartItem) => {
         const product = getProduct(CartItem.productId);
         productPriceCents+= product.priceCents * CartItem.quantity;
-
+        
         const deliveryOption= getDeliveryOption(CartItem.deliveryOptionId);
         ShippingPriceCents+= deliveryOption.priceCents;
     });
@@ -18,13 +24,15 @@ export function renderPaymentSummary()
     const taxCents = totalBeforeTaxCents * 0.1;
     const totalCents = totalBeforeTaxCents + taxCents;
 
+
+
     const paymentSummaryHTML= `
         <div class="payment-summary-title">
             Order Summary
           </div>
 
           <div class="payment-summary-row">
-            <div>Items (3):</div>
+            <div>Items (${totalItems}):</div>
             <div class="payment-summary-money">₹${formatCurrency(productPriceCents)}</div>
           </div>
 
